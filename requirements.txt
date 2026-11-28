@@ -8,6 +8,8 @@ matplotlib>=3.9,<3.10
 
 # Machine learning
 scikit-learn>=1.5,<1.7
+xgboost>=2.1,<2.2
+joblib>=1.5,<2.0
 
 # Jupyter notebook development
 ipykernel>=6.29

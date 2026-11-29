@@ -14,3 +14,9 @@ data/processed/
 
 # PyCharm IDE Config
 .idea/
+
+# Trained model artifacts
+models/*.joblib
+models/*.pkl
+models/*.pt
+models/*.pth

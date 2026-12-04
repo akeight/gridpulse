@@ -234,4 +234,18 @@ The checkpoint also preserves the train-fitted scaler's mean and scale. **Select
 
 ---
 
-*Recorded from the GridPulse development session. All reported numerical results come from the user-run notebook outputs; no new training was performed to generate this document.*
+## E09 — Peak-Demand Evaluation Findings
+
+The selected E07 LSTM was evaluated on 2009 validation data using a peak-demand threshold of **3.045 kW**, calculated from the 95th percentile of training demand.
+
+- **Peak MAE:** 1.3153 kW
+- **Peak precision:** 56.14%
+- **Peak recall:** 18.82%
+- **Peak F1:** 0.2819
+- **Peak underprediction:** 95.88%
+
+Of 170 actual peak hours, the model detected approximately 32 and missed 138.
+
+**Key finding:** Although the LSTM achieves an overall RMSE of 0.5285 kW, it substantially underpredicts high-demand periods. Overall regression metrics alone do not capture this weakness.
+
+**Next:** Compare LSTM and XGBoost on identical 2009 validation timestamps with consistent evaluation metrics.

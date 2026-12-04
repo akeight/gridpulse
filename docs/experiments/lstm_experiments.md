@@ -249,3 +249,43 @@ Of 170 actual peak hours, the model detected approximately 32 and missed 138.
 **Key finding:** Although the LSTM achieves an overall RMSE of 0.5285 kW, it substantially underpredicts high-demand periods. Overall regression metrics alone do not capture this weakness.
 
 **Next:** Compare LSTM and XGBoost on identical 2009 validation timestamps with consistent evaluation metrics.
+
+---
+
+
+## E10 — LSTM vs. XGBoost (2009 Validation)
+
+**Objective:** Compare the selected sequence-only LSTM and XGBoost using identical validation timestamps.
+
+**Evaluation:** 5,913 shared hourly observations from 2009. Both models were evaluated against actual consumption using the same forecasting metrics and the training-derived peak threshold of 3.045 kW.
+
+| Metric | LSTM | XGBoost |
+|---|---:|---:|
+| MAE (kW) | 0.3682 | 0.3526 |
+| RMSE (kW) | 0.5285 | 0.5106 |
+| R² | 0.5960 | 0.6228 |
+| WAPE (%) | 34.38 | 32.93 |
+| Bias (kW) | +0.0253 | +0.0323 |
+| Peak MAE (kW) | 1.3153 | 1.1964 |
+| Peak Precision | 0.5614 | 0.5000 |
+| Peak Recall | 0.1882 | 0.2294 |
+| Peak F1 | 0.2819 | 0.3145 |
+| Peak Underprediction (%) | 95.88 | 93.53 |
+
+### Findings
+
+1. XGBoost outperformed the LSTM on overall MAE, RMSE, R², and WAPE.
+2. XGBoost achieved approximately 3.4% lower RMSE and 9.0% lower peak MAE.
+3. Both models substantially underestimated peak electricity demand.
+4. LSTM achieved higher peak precision, but XGBoost detected more actual peaks.
+5. The sequence-only LSTM remains a useful deep-learning baseline, but the results do not justify replacing XGBoost with it.
+
+### Limitations
+
+- Findings reflect the 2009 validation period, not final 2010 test performance.
+- Both models were evaluated on the 5,913 timestamps eligible for LSTM evaluation.
+- The comparison is conditional on verifying that XGBoost was fitted using only pre-2009 training observations.
+- The LSTM used only historical demand, while XGBoost used engineered features, so this is a comparison of forecasting pipelines rather than equivalent input representations.
+
+**Next:** Freeze model configurations and perform the final held-out 2010 comparison without further tuning on test results.
+

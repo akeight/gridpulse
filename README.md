@@ -15,9 +15,24 @@ GridPulse forecasts the next hour’s average electricity demand for one househo
 
 **Peaks were harder to forecast.** Across the highest 5% of observed demand hours in the test comparison, XGBoost’s mean absolute error rose to 0.9374 kW. It underestimated demand in 89.5% of those hours. [Test results and error analysis](docs/experiments/gridpulse_model_comparison_findings.md)
 
-### What did the LSTM add?
+### LSTM and XGBoost on matched validation hours
 
-The selected PyTorch LSTM uses the preceding 168 hours of demand to predict one hour ahead. XGBoost uses calendar, lag and rolling-demand features. On 5,913 shared **2009 validation hours**, the LSTM recorded an RMSE of **0.5285 kW**, compared with **0.5106 kW** for XGBoost. The experiment log flags the XGBoost artifact’s training cutoff for verification before drawing a final conclusion. [LSTM experiment log and matched comparison](docs/experiments/lstm_experiments.md)
+The PyTorch LSTM uses the preceding 168 hours of demand to forecast the next hour. XGBoost uses calendar, lag and rolling-demand features. Both pipelines were scored on the same **5,913 hours in 2009**. The peak threshold was **3.045 kW**, the 95th percentile of training demand.
+
+| Validation metric | LSTM | XGBoost |
+|---|---:|---:|
+| Mean absolute error (kW) | 0.3682 | 0.3526 |
+| Root mean squared error (kW) | 0.5285 | 0.5106 |
+| R² | 0.5960 | 0.6228 |
+| Weighted absolute percentage error | 34.38% | 32.93% |
+| Mean bias, predicted minus actual (kW) | +0.0253 | +0.0323 |
+| Peak mean absolute error (kW) | 1.3153 | 1.1964 |
+| Peak precision | 56.14% | 50.00% |
+| Peak recall | 18.82% | 22.94% |
+| Peak F1 | 0.2819 | 0.3145 |
+| Actual peaks with demand underestimated | 95.88% | 93.53% |
+
+The LSTM correctly flagged 32 of 170 actual peak hours. Its peak alerts were more precise than XGBoost’s, while XGBoost caught more peaks and had lower average error. The 2010 LSTM test comparison is still pending, as is verification of the saved XGBoost model’s training cutoff. [LSTM experiment log](docs/experiments/lstm_experiments.md)
 
 ## Data pipeline
 
